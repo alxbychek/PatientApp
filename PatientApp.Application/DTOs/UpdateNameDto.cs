@@ -1,6 +1,6 @@
 ﻿namespace PatientApp.Application.DTOs;
 
-public class UpdateNameDto
+public record UpdateNameDto
 {
     public string? Use { get; set; }
     public string? Family { get; set; }

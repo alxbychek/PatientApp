@@ -2,7 +2,7 @@
 
 namespace PatientApp.Application.DTOs;
 
-public class UpdatePatientDto
+public record UpdatePatientDto
 {
     public UpdateNameDto? Name { get; set; }
     public Gender? Gender { get; set; }

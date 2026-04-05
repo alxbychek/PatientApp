@@ -2,7 +2,7 @@
 
 namespace PatientApp.Application.DTOs;
 
-public class PatientResponseDto
+public record PatientResponseDto
 {
     public Guid Id { get; set; }
     public Name Name { get; set; } = null!;
