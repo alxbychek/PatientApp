@@ -3,7 +3,7 @@ using PatientApp.Domain.Enums;
 
 namespace PatientApp.Application.DTOs;
 
-public class PatientDto
+public record PatientDto
 {
     public Name Name { get; set; } = null!;
     public Gender Gender { get; set; }

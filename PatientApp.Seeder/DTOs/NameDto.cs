@@ -1,6 +1,6 @@
 ﻿namespace PatientApp.Seeder.DTOs;
 
-public class NameDto
+public record NameDto
 {
     public string? Use { get; set; }
     public string Family { get; set; } = null!;
