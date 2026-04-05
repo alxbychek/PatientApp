@@ -1,0 +1,36 @@
+{
+	"id": "2a3b4c5d-6789-1011-1213-141516171819",
+	"name": "PatientApp Local",
+	"values": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:7016",
+			"enabled": true
+		},
+		{
+			"key": "patientId",
+			"value": "",
+			"enabled": true
+		},
+		{
+			"key": "birthDateExact",
+			"value": "2025-04-05T00:00:00.000Z",
+			"enabled": true
+		},
+		{
+			"key": "birthDateBefore",
+			"value": "2024-01-10T00:00:00",
+			"enabled": true
+		},
+		{
+			"key": "birthDateAfter",
+			"value": "2024-01-15T00:00:00",
+			"enabled": true
+		},
+		{
+			"key": "birthDayExactShort",
+			"value": "2025-04-05",
+			"enabled": true
+		}
+	]
+}

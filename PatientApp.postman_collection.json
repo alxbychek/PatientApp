@@ -1,0 +1,243 @@
+{
+  "info": {
+    "name": "PatientApp API",
+    "_postman_id": "d6a9b5d2-1234-4f56-8c9a-1234567890ab",
+    "description": "Collection for CRUD operations and birthDate search",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "CRUD",
+      "item": [
+        {
+          "name": "Create Patient",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": {\n    \"use\": \"official\",\n    \"family\": \"Ivanov\",\n    \"given\": [\"Ivan\",\"Ivanovich\"]\n  },\n  \"gender\": 0,\n  \"birthDate\": \"{{birthDateExact}}\",\n  \"active\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Patients",
+              "host": [ "{{baseUrl}}" ],
+              "path": [ "api", "Patients" ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": { "exec": [ "pm.test(\"Status code is 201\", function () {", "    pm.response.to.have.status(201);", "});", "const json = pm.response.json();", "pm.environment.set(\"patientId\", json.id);" ] }
+            }
+          ]
+        },
+        {
+          "name": "Get Patient by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/Patients/{{patientId}}",
+              "host": [ "{{baseUrl}}" ],
+              "path": [ "api", "Patients", "{{patientId}}" ]
+            }
+          }
+        },
+        {
+          "name": "Patch Patient",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": { \"family\": \"Petrov\" },\n  \"active\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Patients/{{patientId}}",
+              "host": [ "{{baseUrl}}" ],
+              "path": [ "api", "Patients", "{{patientId}}" ]
+            }
+          }
+        },
+        {
+          "name": "Delete Patient",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/api/Patients/{{patientId}}",
+              "host": [ "{{baseUrl}}" ],
+              "path": [ "api", "Patients", "{{patientId}}" ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Search by BirthDate",
+      "item": [
+        {
+          "name": "Search eq",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/Patients/search?birthDate=eq{{birthDayExactShort}}",
+              "host": [ "{{baseUrl}}" ],
+              "path": [ "api", "Patients", "search" ],
+              "query": [
+                {
+                  "key": "birthDate",
+                  "value": "eq{{birthDayExactShort}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search ne",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/Patients/search?birthDate=ne{{birthDayExactShort}}",
+              "host": [ "{{baseUrl}}" ],
+              "path": [ "api", "Patients", "search" ],
+              "query": [
+                {
+                  "key": "birthDate",
+                  "value": "ne{{birthDayExactShort}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search lt",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/Patients/search?birthDate=lt{{birthDayExactShort}}",
+              "host": [ "{{baseUrl}}" ],
+              "path": [ "api", "Patients", "search" ],
+              "query": [
+                {
+                  "key": "birthDate",
+                  "value": "lt{{birthDayExactShort}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search le",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/Patients/search?birthDate=le{{birthDayExactShort}}",
+              "host": [ "{{baseUrl}}" ],
+              "path": [ "api", "Patients", "search" ],
+              "query": [
+                {
+                  "key": "birthDate",
+                  "value": "le{{birthDayExactShort}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search gt",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/Patients/search?birthDate=gt{{birthDayExactShort}}",
+              "host": [ "{{baseUrl}}" ],
+              "path": [ "api", "Patients", "search" ],
+              "query": [
+                {
+                  "key": "birthDate",
+                  "value": "gt{{birthDayExactShort}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search ge",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/Patients/search?birthDate=ge{{birthDayExactShort}}",
+              "host": [ "{{baseUrl}}" ],
+              "path": [ "api", "Patients", "search" ],
+              "query": [
+                {
+                  "key": "birthDate",
+                  "value": "ge{{birthDayExactShort}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search sa",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/Patients/search?birthDate=sa{{birthDayExactShort}}",
+              "host": [ "{{baseUrl}}" ],
+              "path": [ "api", "Patients", "search" ],
+              "query": [
+                {
+                  "key": "birthDate",
+                  "value": "sa{{birthDayExactShort}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search eb",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/Patients/search?birthDate=eb{{birthDayExactShort}}",
+              "host": [ "{{baseUrl}}" ],
+              "path": [ "api", "Patients", "search" ],
+              "query": [
+                {
+                  "key": "birthDate",
+                  "value": "eb{{birthDayExactShort}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search ap",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/Patients/search?birthDate=ap{{birthDayExactShort}}",
+              "host": [ "{{baseUrl}}" ],
+              "path": [ "api", "Patients", "search" ],
+              "query": [
+                {
+                  "key": "birthDate",
+                  "value": "ap{{birthDayExactShort}}"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

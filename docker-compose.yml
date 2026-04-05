@@ -1,0 +1,45 @@
+services:
+  patient-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: patient-app
+    ports:
+      - "7015:7015"
+      - "7016:7016"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: "http://0.0.0.0:7016;https://0.0.0.0:7015"
+    networks:
+      - app_network
+    depends_on:
+      - db
+  db:
+    image: postgres:15-alpine
+    container_name: patient-db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data/
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_DB=${POSTGRES_DB}
+    networks:
+      - app_network
+  patient-seeder:
+    build:
+      context: .
+      dockerfile: PatientApp.Seeder/Dockerfile
+    container_name: patient-seeder
+    environment:
+      - PATIENT_API_URL=http://patient-app:7016/
+    depends_on:
+      - patient-app
+    networks:
+      - app_network
+volumes:
+  postgres_data:
+networks:
+  app_network:
+    driver: bridge
